@@ -1,4 +1,4 @@
-// Story spreads for "Pebble’s First Rain", synced to Hero scroll progress (0 → 1).
+// Story spreads for "Pebble’s First Rain", controlled via click/button navigation.
 export const HERO_STORY = [
   {
     id: "cover",
@@ -6,7 +6,7 @@ export const HERO_STORY = [
     at: 0,
     title: "Stories small hands won’t want to put down",
     body: "Screen-free Indian picture books for ages 2–7+. Printed in Mumbai on thick matte soy-ink paper for small hands to hold at bedtime.",
-    cue: "Scroll to read Pebble’s First Rain",
+    cue: "Open Pebble’s First Rain",
   },
   {
     id: "spread-1",
@@ -14,7 +14,7 @@ export const HERO_STORY = [
     at: 0.24,
     title: "A monsoon plum sky",
     body: "The clouds rolled in over the mango lane, low and cool. One fat raindrop landed right on Pebble’s nose.",
-    cue: "Keep scrolling to turn the page",
+    cue: "Next page",
   },
   {
     id: "spread-2",
@@ -22,7 +22,7 @@ export const HERO_STORY = [
     at: 0.50,
     title: "Out came the coral umbrella",
     body: "Two yellow boots, one bright coral umbrella. Splash, drip, puddle — every stone on the lane became a tiny monsoon sea.",
-    cue: "Keep scrolling to turn the page",
+    cue: "Next page",
   },
   {
     id: "spread-3",

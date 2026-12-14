@@ -1,10 +1,11 @@
-import { useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import BookCard from "./BookCard.jsx";
 import CornerReader from "./CornerReader.jsx";
-import LookInside from "./LookInside.jsx";
 import { AGE_GROUPS, BOOKS } from "../data/books.js";
 import { EASE } from "../lib/motion.js";
+
+const LookInside = lazy(() => import("./LookInside.jsx"));
 
 export default function AgeShelf() {
   const [age, setAge] = useState("2-3");
@@ -25,7 +26,7 @@ export default function AgeShelf() {
   return (
     <section
       id="shelf"
-      className="relative overflow-x-clip bg-pearl py-16 sm:py-24"
+      className="relative overflow-x-clip bg-pearl/80 py-16 sm:py-24"
       aria-labelledby="shelf-title"
     >
       <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
@@ -71,9 +72,8 @@ export default function AgeShelf() {
                     aria-controls="shelf-panel"
                     tabIndex={active ? 0 : -1}
                     onClick={() => setAge(g.id)}
-                    className={`relative z-10 h-9 rounded-lg px-4 text-sm font-medium transition-colors duration-150 ${
-                      active ? "text-pearl" : "text-soft hover:text-espresso"
-                    }`}
+                    className={`relative z-10 h-9 rounded-lg px-4 text-sm font-medium transition-colors duration-150 ${active ? "text-pearl" : "text-soft hover:text-espresso"
+                      }`}
                   >
                     {active && (
                       <motion.span
@@ -115,7 +115,11 @@ export default function AgeShelf() {
           </motion.div>
         </AnimatePresence>
 
-        {look && <LookInside key={look.id} book={look} onClose={close} />}
+        {look && (
+          <Suspense fallback={null}>
+            <LookInside key={look.id} book={look} onClose={close} />
+          </Suspense>
+        )}
       </div>
     </section>
   );

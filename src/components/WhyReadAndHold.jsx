@@ -91,7 +91,7 @@ export default function WhyReadAndHold() {
     <section
       id="read-and-hold"
       ref={sectionRef}
-      className="relative overflow-x-clip border-y border-ink/10 bg-linen py-16 sm:py-24"
+      className="relative overflow-x-clip bg-linen/82 py-16 sm:py-24"
       aria-labelledby="read-and-hold-title"
     >
       <div className="relative mx-auto grid max-w-[1380px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.02fr_1fr] lg:gap-16 lg:px-10">
@@ -198,11 +198,10 @@ export default function WhyReadAndHold() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveIdx(idx)}
-                  className={`rounded-lg border px-3 py-1.5 font-mono text-[11px] transition-colors duration-200 ${
-                    active
-                      ? "border-canopy bg-pearl text-espresso"
-                      : "border-ink/10 bg-pearl/50 text-muted hover:text-espresso"
-                  }`}
+                  className={`rounded-lg border px-3 py-1.5 font-mono text-[11px] transition-colors duration-200 ${active
+                    ? "border-canopy bg-pearl text-espresso"
+                    : "border-ink/10 bg-pearl/50 text-muted hover:text-espresso"
+                    }`}
                 >
                   {item.tabLabel}
                 </button>

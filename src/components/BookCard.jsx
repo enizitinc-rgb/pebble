@@ -27,7 +27,7 @@ export default function BookCard({ book, onLook }) {
   };
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-pearl p-4 shadow-[0_8px_24px_-14px_rgba(31,27,22,0.1)] transition-[border-color,box-shadow] duration-200 hover:border-canopy/30 hover:shadow-[0_14px_30px_-14px_rgba(30,53,41,0.16)] sm:p-5">
+    <article className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-pearl p-4 shadow-[0_8px_24px_-14px_rgba(31,27,22,0.1)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-canopy/35 hover:shadow-[0_20px_38px_-16px_rgba(30,53,41,0.2)] sm:p-5">
       {/* Warm sunlit book presentation stage */}
       <div className="relative flex items-center justify-center rounded-xl border border-ink/5 bg-linen/75 px-8 py-6">
         <div className="w-full max-w-[216px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
@@ -86,9 +86,8 @@ export default function BookCard({ book, onLook }) {
           <button
             type="button"
             onClick={addToCart}
-            className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium text-pearl transition-colors duration-150 active:scale-[0.98] ${
-              added ? "bg-[#14261D]" : "bg-canopy hover:bg-[#14261D]"
-            }`}
+            className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium text-pearl transition-colors duration-150 active:scale-[0.98] ${added ? "bg-canopy-hover" : "bg-canopy hover:bg-canopy-hover"
+              }`}
           >
             {added ? (
               <>

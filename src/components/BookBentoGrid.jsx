@@ -24,9 +24,8 @@ function LittleBookCard({ book, onFocusBook }) {
         onFocus={() => onFocusBook(book)}
         aria-pressed={flipped}
         aria-label={`${book.title} by ${book.author}. Hover or click to turn book over`}
-        className={`relative block aspect-[3/4] w-full text-left transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-[160ms] [transform-style:preserve-3d] group-hover:delay-[280ms] group-hover:[transform:rotateY(180deg)] group-focus-visible:delay-[280ms] group-focus-visible:[transform:rotateY(180deg)] ${
-          flipped ? "!delay-0 [transform:rotateY(180deg)]" : ""
-        }`}
+        className={`relative block aspect-[3/4] w-full text-left transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-[160ms] [transform-style:preserve-3d] group-hover:delay-[280ms] group-hover:[transform:rotateY(180deg)] group-focus-visible:delay-[280ms] group-focus-visible:[transform:rotateY(180deg)] ${flipped ? "!delay-0 [transform:rotateY(180deg)]" : ""
+          }`}
       >
         {/* Front cover of the little hardcover book */}
         <div className="absolute inset-0 pr-[6px] pb-[2px] [backface-visibility:hidden]">
@@ -48,6 +47,7 @@ function LittleBookCard({ book, onFocusBook }) {
             <img
               src={book.coverImage}
               alt=""
+              loading="lazy"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -132,6 +132,7 @@ function LittleBookCard({ book, onFocusBook }) {
                 <img
                   src={book.coverImage}
                   alt=""
+                  loading="lazy"
                   decoding="async"
                   className="h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-ink/10"
                 />
@@ -187,10 +188,26 @@ export default function BookBentoGrid() {
   return (
     <section
       id="library-wall"
-      className="border-t border-ink/10 bg-linen py-16 sm:py-24"
+      className="relative overflow-hidden bg-linen/82 py-16 sm:py-24"
       aria-labelledby="bento-title"
     >
-      <div className="mx-auto grid max-w-[1380px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:px-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="animate-sb-drift absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-55 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgb(var(--c-pearl) / 0.9) 0%, rgb(var(--c-pearl) / 0) 70%)",
+          }}
+        />
+        <div
+          className="animate-sb-drift-reverse absolute -bottom-24 left-[12%] h-72 w-72 rounded-full opacity-35 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgb(var(--c-sand) / 0.8) 0%, rgb(var(--c-sand) / 0) 70%)",
+          }}
+        />
+      </div>
+      <div className="relative z-10 mx-auto grid max-w-[1380px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:px-10">
         {/* Left column: Two-tone editorial heading, subhead, and live featured hardcover preview */}
         <div className="flex flex-col justify-between">
           <div>
@@ -229,6 +246,7 @@ export default function BookBentoGrid() {
                     <img
                       src={activeBook.coverImage}
                       alt={activeBook.title}
+                      loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover"
                     />
@@ -263,11 +281,10 @@ export default function BookBentoGrid() {
                       setPage(idx);
                       setActiveBook(books[idx * 6]);
                     }}
-                    className={`h-8 rounded-lg px-3 font-mono text-xs transition-colors duration-150 ${
-                      page === idx
-                        ? "bg-canopy text-pearl"
-                        : "text-soft hover:text-espresso"
-                    }`}
+                    className={`h-8 rounded-lg px-3 font-mono text-xs transition-colors duration-150 ${page === idx
+                      ? "bg-canopy text-pearl"
+                      : "text-soft hover:text-espresso"
+                      }`}
                   >
                     {idx === 0 ? "Set 01" : "Set 02"}
                   </button>

@@ -52,7 +52,7 @@ const STEPS = [
 ];
 
 const OPTION_BADGES = [
-  "bg-[#EAEFE9] text-canopy",
+  "bg-tint-canopy text-canopy",
   "bg-[#F7EDD4] text-[#8F6512]",
   "bg-[#F5E5DF] text-[#9E4229]",
   "bg-[#E3EFF0] text-[#285B60]",
@@ -137,9 +137,8 @@ export default function Matchmaker() {
                     {[0, 1, 2].map((i) => (
                       <span
                         key={i}
-                        className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
-                          i <= step ? "bg-canopy" : "bg-ink/10"
-                        }`}
+                        className={`h-1 flex-1 rounded-full transition-colors duration-200 ${i <= step ? "bg-canopy" : "bg-ink/10"
+                          }`}
                       />
                     ))}
                   </div>
@@ -229,7 +228,7 @@ export default function Matchmaker() {
                     <div className="mt-5 flex flex-wrap items-center gap-4">
                       <a
                         href="#shelf"
-                        className="inline-flex h-10 items-center gap-2 rounded-lg bg-canopy px-4 text-sm font-medium text-pearl transition-colors duration-150 hover:bg-[#14261D] active:scale-[0.98]"
+                        className="inline-flex h-10 items-center gap-2 rounded-lg bg-canopy px-4 text-sm font-medium text-pearl transition-colors duration-150 hover:bg-canopy-hover active:scale-[0.98]"
                       >
                         <span>See on shelf</span>
                         <ArrowRight size={16} weight="regular" />

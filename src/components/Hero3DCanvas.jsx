@@ -35,7 +35,7 @@ export default function Hero3DCanvas({ onReady, chapter = 0, onAdvance }) {
     <div
       ref={wrap}
       id="hero-3d-canvas"
-      className="relative h-[360px] w-full sm:h-[440px] lg:h-[520px]"
+      className="relative h-[310px] w-full sm:h-[365px] lg:h-[410px]"
     >
       {use3D && (
         <ErrorBoundary onError={onFail} fallback={null}>

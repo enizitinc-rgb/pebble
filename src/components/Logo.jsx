@@ -62,7 +62,18 @@ function buildCanopyLeaves() {
 
 const CANOPY_LEAVES = buildCanopyLeaves();
 
-function Pebble({ p, index, intro, reduced, clipPrefix }) {
+const SHEDDING_LEAVES = [
+  { x: 138, y: 74, scale: 1.04, fill: "#2E9E44", cls: "animate-canopy-shed-left", dur: "7.2s", delay: "-0.6s" },
+  { x: 162, y: 46, scale: 0.94, fill: "#43B64F", cls: "animate-canopy-shed-left-high", dur: "8.6s", delay: "-2.4s" },
+  { x: 118, y: 108, scale: 1.0, fill: "#8DC63F", cls: "animate-canopy-shed-left", dur: "6.8s", delay: "-4.1s" },
+  { x: 205, y: 36, scale: 0.92, fill: "#37AD4B", cls: "animate-canopy-shed-left-high", dur: "9.2s", delay: "-5.8s" },
+  { x: 152, y: 122, scale: 0.88, fill: "#268B3A", cls: "animate-canopy-shed-left", dur: "7.8s", delay: "-1.9s" },
+  { x: 256, y: 66, scale: 0.96, fill: "#43B64F", cls: "animate-canopy-shed-left-high", dur: "8.4s", delay: "-6.7s" },
+  { x: 282, y: 92, scale: 0.94, fill: "#2E9E44", cls: "animate-canopy-shed-left", dur: "8.0s", delay: "-3.2s" },
+  { x: 244, y: 112, scale: 0.86, fill: "#8DC63F", cls: "animate-canopy-shed-left", dur: "7.4s", delay: "-5.1s" },
+];
+
+function Pebble({ p, index, intro, reduced, lively, clipPrefix }) {
   const clipId = `${clipPrefix}-p-${index}`;
   return (
     <motion.g
@@ -86,7 +97,11 @@ function Pebble({ p, index, intro, reduced, clipPrefix }) {
       }
       style={{ transformOrigin: `${p.cx}px ${p.cy}px` }}
     >
-      <g transform={`translate(${p.cx} ${p.cy}) rotate(${p.rot})`}>
+      <g
+        className={lively && !reduced ? "animate-pebble-bob" : undefined}
+        style={lively && !reduced ? { "--delay": `${(index * 0.24).toFixed(2)}s` } : undefined}
+      >
+        <g transform={`translate(${p.cx} ${p.cy}) rotate(${p.rot})`}>
         <defs>
           <clipPath id={clipId}>
             <ellipse cx="0" cy="0" rx={p.rx} ry={p.ry} />
@@ -150,12 +165,13 @@ function Pebble({ p, index, intro, reduced, clipPrefix }) {
         >
           {p.char}
         </text>
+        </g>
       </g>
     </motion.g>
   );
 }
 
-export default function Logo({ animate = "idle", className = "" }) {
+export default function Logo({ animate = "idle", lively = false, className = "" }) {
   const reduced = useReducedMotion();
   const uid = useId().replace(/:/g, "");
   const isIntro = animate === "intro";
@@ -164,11 +180,17 @@ export default function Logo({ animate = "idle", className = "" }) {
     return [0, 1, 2].map((c) => CANOPY_LEAVES.filter((l) => l.cluster === c));
   }, []);
 
-  const swayConfigs = [
-    { origin: "160px 128px", range: [-1.4, 1.2, -1.4], dur: 6.2 },
-    { origin: "208px 110px", range: [-1.1, 1.3, -1.1], dur: 5.4 },
-    { origin: "256px 128px", range: [1.3, -1.2, 1.3], dur: 6.8 },
-  ];
+  const swayConfigs = lively
+    ? [
+        { origin: "160px 128px", range: [-3.4, 3.0, -3.4], dur: 4.2 },
+        { origin: "208px 110px", range: [-2.6, 3.2, -2.6], dur: 3.7 },
+        { origin: "256px 128px", range: [3.2, -2.8, 3.2], dur: 4.6 },
+      ]
+    : [
+        { origin: "160px 128px", range: [-1.4, 1.2, -1.4], dur: 6.2 },
+        { origin: "208px 110px", range: [-1.1, 1.3, -1.1], dur: 5.4 },
+        { origin: "256px 128px", range: [1.3, -1.2, 1.3], dur: 6.8 },
+      ];
 
   return (
     <motion.svg
@@ -292,6 +314,37 @@ export default function Logo({ animate = "idle", className = "" }) {
         );
       })}
 
+      {/* Leaves detaching right out of the canopy on a gentle breeze */}
+      {lively && !reduced && (
+        <g aria-hidden="true">
+          {SHEDDING_LEAVES.map((leaf, i) => (
+            <g key={`shed-${i}`} transform={`translate(${leaf.x} ${leaf.y})`}>
+              <g
+                className={leaf.cls}
+                style={{ "--dur": leaf.dur, "--delay": leaf.delay }}
+              >
+                <g transform={`scale(${leaf.scale})`}>
+                  <path
+                    d="M 0 -8.5 C 5.5 -4.5, 5.5 4.5, 0 8.5 C -5.5 4.5, -5.5 -4.5, 0 -8.5 Z"
+                    fill={leaf.fill}
+                  />
+                  <line
+                    x1="0"
+                    y1="-5.5"
+                    x2="0"
+                    y2="5.5"
+                    stroke="#A6E3A1"
+                    strokeWidth="0.9"
+                    strokeLinecap="round"
+                    opacity="0.5"
+                  />
+                </g>
+              </g>
+            </g>
+          ))}
+        </g>
+      )}
+
       {/* Bottom row pebbles (T R E E) rendered slightly behind top row overlap */}
       {BOTTOM_PEBBLES.map((p, i) => (
         <Pebble
@@ -300,6 +353,7 @@ export default function Logo({ animate = "idle", className = "" }) {
           index={TOP_PEBBLES.length + i}
           intro={isIntro}
           reduced={reduced}
+          lively={lively}
           clipPrefix={uid}
         />
       ))}
@@ -312,6 +366,7 @@ export default function Logo({ animate = "idle", className = "" }) {
           index={i}
           intro={isIntro}
           reduced={reduced}
+          lively={lively}
           clipPrefix={uid}
         />
       ))}

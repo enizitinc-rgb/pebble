@@ -302,13 +302,13 @@ export default function Cover({ book, className = "" }) {
           className="pointer-events-none absolute inset-0 rounded-[4px_9px_9px_4px] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_-1px_0_0_rgba(255,255,255,0.16)]"
         />
 
-        {/* Subtle matte art-paper lighting sheen (pure CSS, zero SVG filter rasterization) */}
+        {/* Heavy 300gsm textured art-paper grain */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 opacity-[0.075] mix-blend-overlay"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 46%, rgba(0,0,0,0.08) 100%)",
+              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23g)'/></svg>\")",
           }}
         />
 

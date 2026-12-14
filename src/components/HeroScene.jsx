@@ -320,7 +320,7 @@ export default function HeroScene({ active, onReady, onLost, onRestored }) {
       camera={{ position: [0, 0.04, 6.3], fov: 34 }}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
-      <Environment resolution={128}>
+      <Environment resolution={256}>
         <LF form="rect" intensity={2.5} color="#FFE8C2" position={[4.5, 4, 4]} scale={[6, 5, 1]} />
         <LF form="rect" intensity={1.3} color="#D8EEFA" position={[-5, 1.5, 3.5]} scale={[5, 5, 1]} />
         <LF form="rect" intensity={1.2} color="#FFF7EA" position={[0, 6, 1]} scale={[8, 6, 1]} />

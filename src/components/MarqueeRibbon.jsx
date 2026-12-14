@@ -1,10 +1,10 @@
 const ITEMS = [
-  { text: "Screen-free bedtime adventures", dot: "#C69738" },
-  { text: "100% screen-free picture books", dot: "#1E3529" },
-  { text: "Origami, colouring and classic tales", dot: "#B6543A" },
-  { text: "50+ illustrated Indian stories", dot: "#386E73" },
-  { text: "Soy-ink printed in Mumbai", dot: "#C69738" },
-  { text: "Free pan-India shipping from ₹499", dot: "#1E3529" },
+  { text: "Screen-free bedtime adventures", dot: "rgb(var(--c-mango))" },
+  { text: "100% screen-free picture books", dot: "rgb(var(--c-canopy))" },
+  { text: "Origami, colouring and classic tales", dot: "rgb(var(--c-coral))" },
+  { text: "50+ illustrated Indian stories", dot: "rgb(var(--c-teal))" },
+  { text: "Soy-ink printed in Mumbai", dot: "rgb(var(--c-mango))" },
+  { text: "Free pan-India shipping from ₹499", dot: "rgb(var(--c-canopy))" },
 ];
 
 export default function MarqueeRibbon() {

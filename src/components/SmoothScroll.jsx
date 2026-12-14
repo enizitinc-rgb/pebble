@@ -7,9 +7,12 @@ gsap.registerPlugin(ScrollTrigger);
 // Lenis ← GSAP ticker; ScrollTrigger ← Lenis. Also keeps trigger positions fresh on resize / tab return / font load.
 export default function SmoothScroll() {
   useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
     let l = null, tick = null;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       l = lenisRef.current = new Lenis({ lerp: 0.09, anchors: true });
+      l.scrollTo(0, { immediate: true });
       l.on("scroll", ScrollTrigger.update);
       tick = (t) => l.raf(t * 1000);
       gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);

@@ -1,4 +1,6 @@
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BookBookmark, Compass, Leaf, PaintBrush } from "@phosphor-icons/react";
+import { EASE } from "../lib/motion.js";
 
 const PILLARS = [
   {
@@ -38,10 +40,12 @@ const IMPACT = [
 ];
 
 export default function AboutUs() {
+  const reduced = useReducedMotion();
+
   return (
     <section
       id="about"
-      className="border-t border-ink/10 bg-pearl py-16 sm:py-24"
+      className="bg-pearl/80 py-16 sm:py-24"
       aria-labelledby="about-title"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
@@ -79,9 +83,13 @@ export default function AboutUs() {
             {/* Warm paper 2x2 quadrant */}
             <div className="flex-1 rounded-2xl border border-ink/10 bg-linen p-5 sm:p-6">
               <div className="grid h-full grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {PILLARS.map(({ num, label, desc, bar, Icon }) => (
-                  <div
+                {PILLARS.map(({ num, label, desc, bar, Icon }, idx) => (
+                  <motion.div
                     key={label}
+                    initial={reduced ? false : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
                     className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-ink/10 bg-pearl p-4 transition-colors duration-150 hover:border-ink/20"
                   >
                     <span
@@ -100,7 +108,7 @@ export default function AboutUs() {
                     <span className="mt-3 font-mono text-[10px] tabular-nums text-muted">
                       {num}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -109,7 +117,13 @@ export default function AboutUs() {
           {/* Right column: 2 warm highlight cards + narrative card + 3 impact metrics */}
           <div className="flex flex-col gap-6">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex min-h-[176px] flex-col justify-between rounded-2xl border border-canopy/20 bg-[#EAEFE9] p-5 text-espresso">
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="flex min-h-[176px] flex-col justify-between rounded-2xl border border-canopy/20 bg-tint-canopy p-5 text-espresso"
+              >
                 <span className="inline-flex w-fit rounded-md border border-canopy/20 bg-pearl/80 px-2.5 py-1 font-mono text-[11px] text-canopy">
                   Published in Mumbai
                 </span>
@@ -121,9 +135,15 @@ export default function AboutUs() {
                     Non-glare child-safe paper, soy-based inks, and heavy durable binding.
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="flex min-h-[176px] flex-col justify-between rounded-2xl border border-ink/10 bg-sand p-5 text-espresso">
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
+                className="flex min-h-[176px] flex-col justify-between rounded-2xl border border-ink/10 bg-sand p-5 text-espresso"
+              >
                 <span className="inline-flex w-fit rounded-md border border-ink/15 bg-pearl/70 px-2.5 py-1 font-mono text-[11px] text-soft">
                   Storybook classics
                 </span>
@@ -135,7 +155,7 @@ export default function AboutUs() {
                     Alice in Wonderland, Peter Pan, Jungle Book, origami, and zoo colouring sets.
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Narrative card */}
@@ -145,7 +165,7 @@ export default function AboutUs() {
               </p>
               <a
                 href="#shelf"
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-canopy px-4 text-sm font-medium text-pearl transition-colors duration-150 hover:bg-[#14261D] active:scale-[0.98]"
+                className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-canopy px-4 text-sm font-medium text-pearl transition-colors duration-150 hover:bg-canopy-hover active:scale-[0.98]"
               >
                 <span>Explore books</span>
                 <ArrowRight size={16} weight="regular" />
@@ -156,9 +176,13 @@ export default function AboutUs() {
             <div>
               <p className="font-mono text-xs text-muted">Our impact</p>
               <div className="mt-3 grid grid-cols-3 gap-3">
-                {IMPACT.map(({ value, label }) => (
-                  <div
+                {IMPACT.map(({ value, label }, idx) => (
+                  <motion.div
                     key={label}
+                    initial={reduced ? false : { opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: idx * 0.06, ease: EASE }}
                     className="rounded-xl border border-ink/10 bg-linen p-4 text-espresso"
                   >
                     <p className="font-display text-2xl font-normal tabular-nums text-espresso sm:text-3xl">
@@ -167,7 +191,7 @@ export default function AboutUs() {
                     <p className="mt-1 font-mono text-[11px] text-muted">
                       {label}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
