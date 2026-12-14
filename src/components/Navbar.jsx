@@ -35,12 +35,62 @@ export default function Navbar({ ready }) {
   }, []);
 
   useEffect(() => {
-    const on = () => {
+    const inStoryRef = { current: true };
+    const visible = new Set();
+
+    // Observe hero & sections without calling getBoundingClientRect() on scroll
+    const hero = document.getElementById("top");
+    const heroIO =
+      hero && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              inStoryRef.current = entry.isIntersecting;
+              if (entry.isIntersecting) {
+                setHidden(false);
+                setActiveId("");
+              }
+            },
+            { rootMargin: "-80px 0px 0px 0px", threshold: 0 },
+          )
+        : null;
+    if (hero && heroIO) heroIO.observe(hero);
+
+    const secIO =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) visible.add(entry.target.id);
+                else visible.delete(entry.target.id);
+              }
+              if (inStoryRef.current) {
+                setActiveId("");
+                return;
+              }
+              for (let i = LINKS.length - 1; i >= 0; i--) {
+                if (visible.has(LINKS[i][2])) {
+                  setActiveId(LINKS[i][2]);
+                  return;
+                }
+              }
+            },
+            { rootMargin: "-180px 0px -40% 0px", threshold: 0 },
+          )
+        : null;
+
+    if (secIO) {
+      for (const [, , id] of LINKS) {
+        const el = document.getElementById(id);
+        if (el) secIO.observe(el);
+      }
+    }
+
+    let raf = 0;
+    const updateScroll = () => {
+      raf = 0;
       const y = window.scrollY;
-      const hero = document.getElementById("top");
-      const inStory = hero ? hero.getBoundingClientRect().bottom > 80 : false;
       setScrolled(y > 8);
-      if (y <= 64 || inStory) {
+      if (y <= 64 || inStoryRef.current) {
         setHidden(false);
       } else if (y - lastY.current > 6 && y > 80) {
         setHidden(true);
@@ -48,24 +98,21 @@ export default function Navbar({ ready }) {
         setHidden(false);
       }
       lastY.current = y;
-
-      // Track active section in viewport for sliding nav pill
-      if (inStory) {
-        setActiveId("");
-      } else {
-        for (let i = LINKS.length - 1; i >= 0; i--) {
-          const sec = document.getElementById(LINKS[i][2]);
-          if (sec && sec.getBoundingClientRect().top <= 180) {
-            setActiveId(LINKS[i][2]);
-            break;
-          }
-        }
-      }
     };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateScroll);
+    };
+
     lastY.current = window.scrollY;
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      heroIO?.disconnect();
+      secIO?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -91,8 +138,8 @@ export default function Navbar({ ready }) {
         hidden && !menu ? "-translate-y-full" : "translate-y-0"
       } ${
         scrolled || menu
-          ? "border-b border-ink/10 bg-pearl/95 backdrop-blur-sm"
-          : "border-b border-transparent bg-pearl/80 backdrop-blur-sm"
+          ? "border-b border-ink/10 bg-pearl"
+          : "border-b border-transparent bg-pearl"
       }`}
     >
       <nav

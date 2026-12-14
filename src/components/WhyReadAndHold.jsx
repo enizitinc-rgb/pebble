@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
   BookBookmark,
   Leaf,
@@ -64,6 +64,7 @@ const FEATURES = [
 
 export default function WhyReadAndHold() {
   const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { margin: "120px 0px" });
   const reduced = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -75,14 +76,14 @@ export default function WhyReadAndHold() {
   const bookY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [20, -20]);
   const spreadY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-16, 20]);
 
-  // Smooth 2.5s auto-cycle through 3 real Pebble Tree printed editions
+  // Smooth 2.5s auto-cycle through 3 real Pebble Tree printed editions (only while on-screen)
   useEffect(() => {
-    if (reduced || paused) return;
+    if (reduced || paused || !inView) return;
     const id = setInterval(() => {
       setActiveIdx((i) => (i + 1) % SHOWCASE.length);
     }, 2500);
     return () => clearInterval(id);
-  }, [reduced, paused]);
+  }, [reduced, paused, inView]);
 
   const current = SHOWCASE[activeIdx];
 

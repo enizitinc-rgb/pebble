@@ -267,6 +267,7 @@ function Book({ reduced }) {
         scale={7.5}
         blur={2.4}
         far={4.2}
+        frames={1}
         resolution={256}
         color="#5C4D3C"
       />
@@ -314,12 +315,12 @@ export default function HeroScene({ active, onReady, onLost, onRestored }) {
 
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       frameloop={active ? "always" : "never"}
       camera={{ position: [0, 0.04, 6.3], fov: 34 }}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
-      <Environment resolution={256}>
+      <Environment resolution={128}>
         <LF form="rect" intensity={2.5} color="#FFE8C2" position={[4.5, 4, 4]} scale={[6, 5, 1]} />
         <LF form="rect" intensity={1.3} color="#D8EEFA" position={[-5, 1.5, 3.5]} scale={[5, 5, 1]} />
         <LF form="rect" intensity={1.2} color="#FFF7EA" position={[0, 6, 1]} scale={[8, 6, 1]} />
