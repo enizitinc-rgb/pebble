@@ -1,70 +1,69 @@
-import { motion } from "motion/react";
 import {
   ArrowsCounterClockwise,
-  DeviceTabletSpeaker,
+  BookOpenText,
   Leaf,
   Package,
 } from "@phosphor-icons/react";
-import { EASE } from "../lib/motion.js";
 
 const ITEMS = [
   {
+    num: "01",
     Icon: Package,
     title: "Pan-India delivery",
-    desc: "Free shipping ₹499+ to every serviceable PIN code.",
-    badgeBg: "bg-[#ECF7EF] text-canopy",
+    desc: "Free shipping from ₹499 to every serviceable PIN code",
+    badge: "bg-[#EAEFE9] text-canopy",
   },
   {
+    num: "02",
     Icon: ArrowsCounterClockwise,
     title: "7-day replacement or refund",
-    desc: "Damaged in transit or not quite right? Tell us within 7 days.",
-    badgeBg: "bg-[#FEF6DC] text-[#A87606]",
+    desc: "Damaged in transit or not the right stage? Tell us within 7 days",
+    badge: "bg-[#F7EDD4] text-[#8F6512]",
   },
   {
+    num: "03",
     Icon: Leaf,
     title: "Non-toxic, child-safe print",
-    desc: "Soy-based inks, thick matte paper, and rounded corners.",
-    badgeBg: "bg-[#FDEEE9] text-coral",
+    desc: "Soy-based inks, thick matte paper, and rounded corners",
+    badge: "bg-[#F5E5DF] text-[#9E4229]",
   },
   {
-    Icon: DeviceTabletSpeaker,
-    title: "Instant eBook access",
-    desc: "Start reading on tablet or phone seconds after checkout.",
-    badgeBg: "bg-[#E9F6F7] text-teal",
+    num: "04",
+    Icon: BookOpenText,
+    title: "50+ curated titles",
+    desc: "Picture books, origami, colouring sets, and classic tales for ages 2–7+",
+    badge: "bg-[#E3EFF0] text-[#285B60]",
   },
 ];
 
 export default function TrustBar() {
   return (
-    <section id="trust" className="bg-pearl py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <motion.ul
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {ITEMS.map(({ Icon, title, desc, badgeBg }) => (
+    <section
+      id="trust"
+      className="bg-linen py-16 sm:py-20"
+      aria-label="Publishing and delivery standards"
+    >
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ITEMS.map(({ num, Icon, title, desc, badge }) => (
             <li
               key={title}
-              className="flex flex-col gap-3.5 rounded-2xl border border-[#231F1B]/[0.08] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-20px_rgba(35,31,27,0.16)]"
+              className="group rounded-2xl border border-ink/10 bg-pearl p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-canopy/25 hover:shadow-[0_12px_24px_-14px_rgba(31,27,22,0.14)]"
             >
-              <span
-                className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${badgeBg}`}
-                aria-hidden="true"
-              >
-                <Icon size={22} weight="duotone" />
-              </span>
-              <div>
-                <h3 className="font-display text-base font-medium leading-snug text-espresso">
-                  {title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-soft">{desc}</p>
+              <div className="flex items-center justify-between">
+                <span
+                  className={`grid h-10 w-10 place-items-center rounded-[48%_52%_46%_54%/52%_48%_52%_48%] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 ${badge}`}
+                  aria-hidden="true"
+                >
+                  <Icon size={18} weight="regular" />
+                </span>
+                <span className="font-mono text-[11px] tabular-nums text-muted">{num}</span>
               </div>
+              <h3 className="mt-4 font-display text-base font-medium text-espresso">{title}</h3>
+              <p className="mt-1.5 text-sm leading-6 text-soft">{desc}</p>
             </li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   );

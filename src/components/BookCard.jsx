@@ -1,23 +1,36 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BookOpenText, Sparkle } from "@phosphor-icons/react";
+import { BookOpenText, Check } from "@phosphor-icons/react";
 import Cover from "./Cover.jsx";
 import { AGE_GROUPS, inr } from "../data/books.js";
-import { EASE } from "../lib/motion.js";
 
-const FORMATS = [
-  ["paperback", "Paperback"],
-  ["ebook", "eBook"],
+const ADD_CONFETTI = [
+  { x: -24, y: -26, color: "#E8B224" },
+  { x: -8, y: -34, color: "#B6543A" },
+  { x: 10, y: -32, color: "#386E73" },
+  { x: 26, y: -24, color: "#1E3529" },
+  { x: 0, y: -22, color: "#E8B224" },
 ];
 
 export default function BookCard({ book, onLook }) {
-  const [fmt, setFmt] = useState("paperback");
+  const [added, setAdded] = useState(false);
   const ageLabel = AGE_GROUPS.find((g) => g.id === book.age)?.label || `Ages ${book.age}`;
 
+  const addToCart = () => {
+    window.dispatchEvent(
+      new CustomEvent("pebble:add-to-cart", {
+        detail: { id: book.id, title: book.title, format: "paperback" },
+      }),
+    );
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1600);
+  };
+
   return (
-    <article className="group flex h-full flex-col rounded-3xl border border-[#231F1B]/[0.08] bg-[#F5F2EB] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(35,31,27,0.2)]">
-      <div className="relative">
-        <div className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
+    <article className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-pearl p-4 shadow-[0_8px_24px_-14px_rgba(31,27,22,0.1)] transition-[border-color,box-shadow] duration-200 hover:border-canopy/30 hover:shadow-[0_14px_30px_-14px_rgba(30,53,41,0.16)] sm:p-5">
+      {/* Warm sunlit book presentation stage */}
+      <div className="relative flex items-center justify-center rounded-xl border border-ink/5 bg-linen/75 px-8 py-6">
+        <div className="w-full max-w-[216px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
           <Cover book={book} />
         </div>
 
@@ -25,97 +38,67 @@ export default function BookCard({ book, onLook }) {
           type="button"
           onClick={() => onLook(book)}
           aria-label={`Look inside ${book.title}`}
-          className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-pearl px-3 py-1.5 text-xs font-semibold text-espresso shadow-sm transition-colors hover:bg-espresso hover:text-pearl"
+          className="absolute bottom-3 right-3 inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-ink/10 bg-pearl px-3 text-xs font-medium text-espresso shadow-[0_2px_10px_rgba(31,27,22,0.08)] transition-colors duration-150 hover:border-canopy hover:bg-canopy hover:text-pearl active:scale-[0.98]"
         >
-          <BookOpenText size={14} weight="duotone" />
+          <BookOpenText size={15} weight="regular" />
           <span>Look inside</span>
         </button>
       </div>
 
-      {/* Metadata row below cover for clean cover typography */}
-      <div className="mt-4 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center rounded-full bg-[#FDECE7] px-2.5 py-1 text-[11px] font-semibold leading-none text-[#B8391D]">
-          {ageLabel}
-        </span>
-        <span className="text-xs font-medium text-soft">{book.author}</span>
+      {/* Title, author, and blurb */}
+      <div className="mt-4 flex items-center justify-between gap-2 text-xs">
+        <span className="font-mono text-canopy">{ageLabel}</span>
+        <span className="text-muted">{book.author}</span>
       </div>
 
-      <h3 className="mt-2.5 font-display text-xl font-medium leading-snug text-espresso">
+      <h3 className="mt-1.5 font-display text-xl font-normal leading-snug text-espresso">
         {book.title}
       </h3>
-      <p className="mt-1.5 flex-1 text-sm leading-relaxed text-soft">{book.blurb}</p>
+      <p className="mt-1 flex-1 text-sm leading-6 text-soft">{book.blurb}</p>
 
-      {/* Format toggle: Warm Espresso for Paperback, River Teal for eBook */}
-      <div
-        role="group"
-        aria-label={`Format for ${book.title}`}
-        className="relative mt-5 grid grid-cols-2 rounded-full border border-[#231F1B]/[0.08] bg-pearl p-1 text-sm"
-      >
-        {FORMATS.map(([k, label]) => {
-          const active = fmt === k;
-          const activeBg = k === "ebook" ? "bg-teal" : "bg-espresso";
-          return (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setFmt(k)}
-              className={`relative z-10 rounded-full py-2 font-semibold transition-colors ${
-                active ? "text-pearl" : "text-soft hover:text-espresso"
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId={`pill-${book.id}`}
-                  className={`absolute inset-0 -z-10 rounded-full ${activeBg}`}
-                  transition={{ duration: 0.3, ease: EASE }}
-                />
-              )}
-              {label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-4 flex items-end justify-between gap-3">
-        <div className="min-w-[5.5rem]">
-          <div className="h-8 overflow-hidden font-sans text-2xl font-bold tabular-nums text-espresso">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span
-                key={fmt}
-                className="block"
-                initial={{ y: 14, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -14, opacity: 0 }}
-                transition={{ duration: 0.2, ease: EASE }}
-              >
-                {inr(book[fmt])}
-              </motion.span>
-            </AnimatePresence>
-          </div>
-          <p className="text-xs font-medium text-soft">
-            {fmt === "ebook" ? "Instant eBook download" : "Ships in 2–4 days"}
+      {/* Price + Add to cart */}
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink/10 pt-4">
+        <div>
+          <p className="font-sans text-xl font-medium tabular-nums text-espresso">
+            {inr(book.paperback)}
           </p>
+          <p className="font-mono text-[11px] text-muted">Paperback · Ships in 2–4 days</p>
         </div>
 
-        <button
-          type="button"
-          className="rounded-full bg-espresso px-4 py-2.5 text-sm font-semibold text-pearl transition-colors hover:bg-canopy"
-        >
-          Add to cart
-        </button>
-      </div>
-
-      {/* Sunny Mango Read & Hold Bundle highlight pinned cleanly at bottom */}
-      <div className="mt-4 border-t border-[#231F1B]/[0.08] pt-3.5">
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FEF6DC] px-3 py-2 text-xs text-[#8A6100]">
-          <span className="inline-flex items-center gap-1.5 font-semibold">
-            <Sparkle size={14} weight="duotone" className="text-mango" />
-            Read &amp; Hold Bundle — Save 20%
-          </span>
-          <span className="font-bold tabular-nums text-espresso">
-            {inr(book.bundle)}
-          </span>
+        <div className="relative">
+          <AnimatePresence>
+            {added && (
+              <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 z-20">
+                {ADD_CONFETTI.map((dot, i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                    animate={{ x: dot.x, y: dot.y, scale: [0, 1.15, 0.7], opacity: [1, 1, 0] }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.65, ease: "easeOut", delay: i * 0.025 }}
+                    className="absolute block h-2 w-2.5 rounded-full"
+                    style={{ backgroundColor: dot.color }}
+                  />
+                ))}
+              </div>
+            )}
+          </AnimatePresence>
+          <button
+            type="button"
+            onClick={addToCart}
+            className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium text-pearl transition-colors duration-150 active:scale-[0.98] ${
+              added ? "bg-[#14261D]" : "bg-canopy hover:bg-[#14261D]"
+            }`}
+          >
+            {added ? (
+              <>
+                <Check size={16} weight="regular" />
+                <span>Added</span>
+              </>
+            ) : (
+              <span>Add to cart</span>
+            )}
+          </button>
         </div>
       </div>
     </article>

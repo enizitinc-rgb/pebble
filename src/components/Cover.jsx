@@ -239,61 +239,91 @@ function CoverArt({ id }) {
   }
 }
 
-// Physical hardcover/paperback book cover with spine crease, subtle paper texture, and printed typography.
+// Physical hardcover/paperback book cover with stacked paper fore-edge, spine crease, art-paper grain, and overhead studio sheen.
 export default function Cover({ book, className = "" }) {
   return (
-    <div
-      className={`relative aspect-[3/4] overflow-hidden rounded-[4px_10px_10px_4px] shadow-[0_18px_32px_-16px_rgba(35,31,27,0.42)] ring-1 ring-black/10 ${className}`}
-      style={{ background: book.bg, color: book.fg }}
-    >
-      {/* Multi-layered storybook artwork */}
-      <CoverArt id={book.id} />
-
-      {/* Soft top editorial gradient for crisp title readability */}
+    <div className={`relative aspect-[3/4] pr-[5px] pb-[2px] ${className}`}>
+      {/* Stacked cream paper fore-edge peeking behind the board */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-32"
+        className="pointer-events-none absolute inset-y-[5px] right-0 w-[7px] rounded-r-[4px] border-y border-r border-[#D6CBB8] shadow-sm"
         style={{
           background:
-            book.fg === "#1C1B18" || book.fg === "#231F1B"
-              ? "linear-gradient(to bottom, rgba(255,250,235,0.45), transparent)"
-              : "linear-gradient(to bottom, rgba(18,16,14,0.34), transparent)",
+            "repeating-linear-gradient(to right, #FAF4E6 0px, #FAF4E6 1.5px, #E4D8C1 1.5px, #E4D8C1 2.5px)",
         }}
       />
 
-      {/* Left-side physical spine crease gradient + subtle hinge groove */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/32 via-black/12 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-3 w-px bg-black/20"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-[13px] w-px bg-white/25"
-      />
+        className="relative h-full w-full overflow-hidden rounded-[4px_9px_9px_4px] shadow-[0_20px_34px_-16px_rgba(35,31,27,0.46),0_4px_10px_-4px_rgba(35,31,27,0.18)] ring-1 ring-black/15"
+        style={{ background: book.bg, color: book.fg }}
+      >
+        {/* Multi-layered storybook artwork */}
+        <CoverArt id={book.id} />
 
-      {/* Subtle paper grain sheen */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.8) 0.5px, transparent 0.5px)",
-          backgroundSize: "6px 6px",
-        }}
-      />
+        {/* Soft top editorial gradient for crisp title readability */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32"
+          style={{
+            background:
+              book.fg === "#1C1B18" || book.fg === "#231F1B"
+                ? "linear-gradient(to bottom, rgba(255,250,235,0.46), transparent)"
+                : "linear-gradient(to bottom, rgba(16,14,12,0.36), transparent)",
+          }}
+        />
 
-      {/* Editorial title & author printed right on the cover */}
-      <div className="relative z-10 flex h-full flex-col justify-between p-4 pl-6">
-        <p className="font-display text-[clamp(1rem,1.75vw,1.3rem)] font-semibold leading-[1.15] tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.12)]">
-          {book.title}
-        </p>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] opacity-85">
-          {book.author}
-        </p>
+        {/* Overhead studio light sheen across matte art paper */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(128deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 36%, transparent 56%, rgba(18,14,10,0.14) 100%)",
+          }}
+        />
+
+        {/* Left-side physical spine crease gradient + embossed hinge groove */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/38 via-black/14 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-[11px] w-[2px] bg-black/22"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-[13px] w-[1.5px] bg-white/30"
+        />
+
+        {/* Crisp inner board bevel highlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[4px_9px_9px_4px] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_-1px_0_0_rgba(255,255,255,0.16)]"
+        />
+
+        {/* Heavy 300gsm textured art-paper grain */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.075] mix-blend-overlay"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23g)'/></svg>\")",
+          }}
+        />
+
+        {/* Editorial title & author printed right on the cover */}
+        <div className="relative z-10 flex h-full flex-col justify-between p-4 pl-6">
+          <p className="font-display text-[clamp(1rem,1.75vw,1.3rem)] font-semibold leading-[1.14] tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.14)]">
+            {book.title}
+          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.13em] opacity-90">
+              {book.author}
+            </p>
+            <span className="h-1.5 w-1.5 rounded-full bg-current opacity-65" aria-hidden="true" />
+          </div>
+        </div>
       </div>
     </div>
   );
